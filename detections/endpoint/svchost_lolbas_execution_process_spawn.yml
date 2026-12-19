@@ -1,8 +1,8 @@
 name: Svchost LOLBAS Execution Process Spawn
 id: 09e5c72a-4c0d-11ec-aa29-3e22fbd008af
-version: 17
+version: 18
 creation_date: '2021-11-23'
-modification_date: '2026-11-26'
+modification_date: '2026-12-19'
 author: Mauricio Velazco, Splunk
 status: production
 type: TTP
@@ -40,7 +40,7 @@ search: |-
         Processes.process_name = "Gpscript.exe"
     )
     NOT (
-        Processes.parent_process IN ("*-k netsvcs", "*-k netsvcs -p", "*-k netsvcs -p -s wuauserv", "-k netsvcs -p -s Schedule")
+        Processes.parent_process IN ("*-k netsvcs", "*-k netsvcs -p", "*-k netsvcs -p -s wuauserv", "*-k netsvcs -p -s Schedule")
         Processes.process_name IN ("Wuauclt.exe", "Schtasks.exe")
     )
     NOT (

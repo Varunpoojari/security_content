@@ -1,8 +1,8 @@
 name: Windows Proxy Execution of .NET Utilities via Scripts
 id: eb59cf01-1874-4d16-b7e4-54a6eb9b3118
-version: 4
+version: 5
 creation_date: '2026-04-29'
-modification_date: '2026-11-26'
+modification_date: '2026-12-19'
 author: Teoderick Contreras, Splunk
 status: production
 type: Anomaly
@@ -35,7 +35,7 @@ search: |-
         "*.vbs*"
     )
     Processes.parent_process IN (
-        ":\\Windows\\repair\\*",
+        "*:\\Windows\\repair\\*",
         "*:\\Microsoft\\Windows\\Libraries\\*",
         "*:\\Temp\\*",
         "*:\\Users\\Administrator\\Music\\*",
